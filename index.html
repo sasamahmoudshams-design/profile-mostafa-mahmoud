@@ -69,6 +69,13 @@
         .tech-tags { color: #c5a059; font-size: 0.8rem; margin-bottom: 20px; font-weight: 600; }
         .card-btns { display: flex; gap: 10px; }
 
+        /* Links row */
+        .links-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 35px; font-size: 0.95rem; }
+        .links-row .links-label { color: #64748b; letter-spacing: 0.5px; }
+        .links-row a { color: #c5a059; text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+        .links-row a:hover { color: #fff; border-bottom-color: #c5a059; }
+        .links-row .dot { color: #334155; }
+
         /* Contact Section */
         .contact-container { max-width: 600px; margin: 0 auto; }
         .contact-form { display: flex; flex-direction: column; gap: 15px; }
@@ -107,10 +114,11 @@
             <h1 class="hero-title">Hi, I'm Mostafa</h1>
             <p class="hero-subtitle">Junior Full Stack Web Developer (React / Node.js / Express)</p>
             <div class="social-icons">
-                <a href="#"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/mostafa-mahmoud-ab2515381" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:sasamahmoudshams@gmail.com"><i class="fas fa-envelope"></i></a>
-                <a href="https://wa.me/201096254915" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://github.com/sasamahmoudshams-design" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/mostafa-mahmoud-ab2515381" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:sasamahmoudshams@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://sasamahmoudshams-design.github.io/profile-mostafa-mahmoud/" target="_blank" rel="noopener" title="Portfolio"><i class="fas fa-globe"></i></a>
+                <a href="https://wa.me/201096254915" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
             <div class="hero-btns">
                 <a href="#projects" class="btn-gold">View My Work</a>
@@ -169,6 +177,15 @@
                 <textarea placeholder="Message" rows="5" required></textarea>
                 <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;">Send Message</button>
             </form>
+        </div>
+        <div class="links-row">
+            <span class="links-label">Find me</span>
+            <a href="https://github.com/sasamahmoudshams-design" target="_blank" rel="noopener">GitHub</a>
+            <span class="dot">&bull;</span>
+            <a href="mailto:sasamahmoudshams@gmail.com">Email</a>
+            <span class="dot">&bull;</span>
+            <a href="https://sasamahmoudshams-design.github.io/profile-mostafa-mahmoud/" target="_blank" rel="noopener">Portfolio</a>
+            <!-- LinkedIn: add <span class="dot">&bull;</span> and the link here once his profile URL is confirmed -->
         </div>
     </section>
 
