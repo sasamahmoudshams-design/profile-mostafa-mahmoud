@@ -69,6 +69,20 @@
         .tech-tags { color: #c5a059; font-size: 0.8rem; margin-bottom: 20px; font-weight: 600; }
         .card-btns { display: flex; gap: 10px; }
 
+        /* Project placeholder */
+        .project-placeholder {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, rgba(197, 160, 89, 0.35) 100%);
+            border: 1px solid rgba(197, 160, 89, 0.25);
+        }
+        .project-placeholder i { font-size: 3rem; color: #c5a059; }
+        .project-placeholder span { color: #c5a059; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+
+        /* Form note */
+        .form-note { margin-top: 15px; font-size: 0.85rem; color: #94a3b8; }
+        .form-note a { color: #c5a059; text-decoration: none; border-bottom: 1px solid rgba(197, 160, 89, 0.4); }
+        .form-note a:hover { color: #fff; border-bottom-color: #fff; }
+
         /* Links row */
         .links-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 35px; font-size: 0.95rem; }
         .links-row .links-label { color: #64748b; letter-spacing: 0.5px; }
@@ -155,7 +169,7 @@
         <h2 class="section-title">My Projects</h2>
         <div class="projects-grid">
             <div class="project-card">
-                <div class="project-img" style="background-image: url('image_8963c8.png'); background-size: cover; background-position: center;"></div>
+                <div class="project-img project-placeholder"><i class="fas fa-shirt"></i><span>Clothing E-commerce</span></div>
                 <h3>Clothing E-commerce</h3>
                 <p>A full-featured web application for clothing store management and online shopping.</p>
                 <div class="tech-tags">React • Node.js • Express • MySQL</div>
@@ -176,6 +190,7 @@
                 <input type="email" placeholder="Email" required>
                 <textarea placeholder="Message" rows="5" required></textarea>
                 <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;">Send Message</button>
+                <p class="form-note" id="formNote" hidden>Opening your email app with this message. If nothing happens, <a id="formNoteLink" href="mailto:sasamahmoudshams@gmail.com">send it this way</a>.</p>
             </form>
         </div>
         <div class="links-row">
@@ -192,6 +207,27 @@
     <footer class="footer">
         <p>© 2026 Mostafa Mahmoud | All Rights Reserved</p>
     </footer>
+
+    <script>
+        const contactForm = document.querySelector('.contact-form');
+        const formNote = document.getElementById('formNote');
+        const formNoteLink = document.getElementById('formNoteLink');
+
+        contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const name = contactForm.querySelector('input[type="text"]').value.trim();
+            const email = contactForm.querySelector('input[type="email"]').value.trim();
+            const message = contactForm.querySelector('textarea').value.trim();
+            const subject = 'Portfolio message from ' + (name || 'a visitor');
+            const body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+            const mailto = 'mailto:sasamahmoudshams@gmail.com'
+                + '?subject=' + encodeURIComponent(subject)
+                + '&body=' + encodeURIComponent(body);
+            formNoteLink.href = mailto;
+            formNote.hidden = false;
+            window.location.href = mailto;
+        });
+    </script>
 
 </body>
 </html>
